@@ -539,6 +539,26 @@ section{position:relative}
 .promo em{font-style:normal;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.74rem;border-bottom:1.5px solid currentColor}
 .promo:hover em{border-color:transparent}
 @media (max-width:600px){.promo span{display:none}}
+
+/* Mobilní menu */
+.burger{display:none;width:44px;height:44px;flex:none;border:1px solid var(--line-2);position:relative}
+.burger span{position:absolute;left:11px;right:11px;height:2px;background:var(--white);transition:transform .3s var(--ease),opacity .2s}
+.burger span:nth-child(1){top:14px}.burger span:nth-child(2){top:21px}.burger span:nth-child(3){top:28px}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mnav{position:absolute;left:0;right:0;top:100%;height:calc(100svh - 72px);background:#000;overflow-y:auto;z-index:45;border-top:1px solid var(--line)}
+.mnav .wrap{display:grid;gap:24px;padding-block:20px 120px}
+.mnav ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.mnav li a{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none;font-family:var(--display);font-weight:900;font-size:1.7rem;text-transform:uppercase;line-height:1}
+.mnav li a::after{content:"→";font-family:var(--ui);font-weight:400;font-size:1.1rem;color:var(--mute)}
+.mnav-info{display:grid;gap:6px;color:var(--mute);font-size:.95rem}
+.mnav-info p{margin:0;display:flex;gap:10px;flex-wrap:wrap}
+.mnav-info b{color:var(--off);min-width:84px}
+.mnav-info a{color:var(--off)}
+.mnav .btn{display:inline-flex!important;justify-self:start}
+@media (max-width:1080px){.burger{display:block}}
+@media (max-width:640px){.hdr .branch button{padding:.6em .6em;font-size:.64rem}.hdr .wrap{gap:10px}}
 </style>
 </head>
 <body>
@@ -557,7 +577,28 @@ section{position:relative}
       <button type="button" data-branch="K" aria-pressed="false">KUŘIM</button>
     </div>
     <a class="btn" href="#booking">Rezervovat lekci <span class="arr">→</span></a>
+    <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="mnav" aria-label="Otevřít menu"><span></span><span></span><span></span></button>
   </div>
+  <nav class="mnav" id="mnav" aria-label="Menu" hidden>
+    <div class="wrap">
+      <ul>
+        <li><a href="#booking">Rozvrh a rezervace</a></li>
+        <li><a href="#cenik">Ceník</a></li>
+        <li><a href="#pobocky">Otevírací doba a pobočky</a></li>
+        <li><a href="#lekce">Lekce</a></li>
+        <li><a href="#treneri">Trenéři</a></li>
+        <li><a href="shop/">Shop</a></li>
+        <li><a href="#akce">Akce</a></li>
+        <li><a href="#kontakt">Kontakt</a></li>
+      </ul>
+      <div class="mnav-info">
+        <p><b>Otevřeno</b>Po–Pá 6:00–21:00 · So–Ne a svátky 7:00–21:00</p>
+        <p><b>Tišnov</b><a href="tel:+420733667360">733 667 360</a></p>
+        <p><b>Kuřim</b><a href="tel:+420793996588">793 996 588</a></p>
+      </div>
+      <a class="btn" href="https://rezervace.membex.cz/change-fitness" target="_blank" rel="noopener">Rezervovat lekci <span class="arr">→</span></a>
+    </div>
+  </nav>
 </header>
 
 <main id="top">
@@ -745,7 +786,7 @@ section{position:relative}
     <div class="price-grid">
       <div class="plan"><h3>Členství</h3><p>Měsíční, čtvrtletní, půlroční i roční. Happy hours a studenti/senioři za zvýhodněnou cenu.</p><div class="amt">od 1 200<small>Kč / měsíc</small></div></div>
       <div class="plan"><h3>Jednorázový vstup</h3><p>Přijď si zatrénovat, kdy se ti to hodí. Happy hours (všední dny 9–13) a studenti/senioři 130 Kč.</p><div class="amt">165<small>Kč</small></div></div>
-      <div class="plan"><h3>Skupinové lekce</h3><p>Lekce stojí 220 Kč. Box, Hybrid Workout a Kickbox 265 Kč. 10 lekcí za 1 950 Kč. S Multisport kartou doplatek 100 Kč.</p><div class="amt">od 220<small>Kč / lekce</small></div></div>
+      <div class="plan"><h3>Skupinové lekce</h3><p>Lekce stojí 220 Kč. Box, Hybrid Workout a Kickbox 265 Kč. 10 lekcí za 1 950 Kč.</p><div class="amt">od 220<small>Kč / lekce</small></div></div>
       <div class="plan"><h3>Osobní trénink</h3><p>Individuálně, ve dvou nebo ve třech. Cenu ti řekne přímo trenér.</p><div class="amt" style="font-size:1.6rem">Individuálně</div></div>
     </div>
     <div class="price-list">
@@ -1208,6 +1249,12 @@ if(PB==='kurim'||PB==='tisnov'){setTimeout(()=>{const el=document.getElementById
 (()=>{const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;const vs=document.querySelectorAll('video[data-lazy]');if(RM||!('IntersectionObserver' in window))return;
 const io=new IntersectionObserver(es=>es.forEach(x=>{const v=x.target;if(x.isIntersecting){if(!v.src){v.src=v.dataset.lazy;v.preload='auto'}v.play().catch(()=>{})}else if(v.src){v.pause()}}),{rootMargin:'200px 0px'});
 const go=()=>document.querySelectorAll('video[data-lazy]').forEach(v=>io.observe(v));if(document.readyState==='complete')go();else addEventListener('load',go)})();
+
+// mobilní menu
+(()=>{const b=document.getElementById('burger'),m=document.getElementById('mnav');if(!b)return;
+const set=o=>{b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Zavřít menu':'Otevřít menu');m.hidden=!o;document.body.style.overflow=o?'hidden':''};
+b.addEventListener('click',()=>set(m.hidden));m.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden)set(false)});addEventListener('resize',()=>{if(innerWidth>1080&&!m.hidden)set(false)})})();
 </script>
 </body>
 </html>

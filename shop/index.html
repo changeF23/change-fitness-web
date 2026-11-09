@@ -198,6 +198,24 @@ dialog.det[open]{animation:pop .35s var(--ease)}
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .hero-in>*{opacity:1;transform:none}.card.reveal{opacity:1;transform:none}
 }
+
+.burger{display:none;width:44px;height:44px;flex:none;border:1px solid var(--line-2);position:relative}
+.burger span{position:absolute;left:11px;right:11px;height:2px;background:var(--white);transition:transform .3s var(--ease),opacity .2s}
+.burger span:nth-child(1){top:14px}.burger span:nth-child(2){top:21px}.burger span:nth-child(3){top:28px}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mnav{position:absolute;left:0;right:0;top:100%;height:calc(100svh - 68px);background:#000;overflow-y:auto;z-index:45;border-top:1px solid var(--line)}
+.mnav .wrap{display:grid;gap:24px;padding-block:20px 60px}
+.mnav ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.mnav li a{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none;font-family:var(--head);font-size:1.4rem;text-transform:uppercase;line-height:1.1}
+.mnav li a::after{content:"→";font-family:var(--ui);font-size:1.1rem;color:var(--mute)}
+.mnav-info{display:grid;gap:6px;color:var(--mute);font-size:.95rem}
+.mnav-info p{margin:0;display:flex;gap:10px;flex-wrap:wrap}
+.mnav-info b{color:var(--off);min-width:84px}
+.mnav-info a{color:var(--off)}
+@media (max-width:900px){.burger{display:block}}
+@media (max-width:560px){.hdr .btn{display:none}.burger{margin-left:auto}}
 </style>
 </head>
 <body>
@@ -209,7 +227,27 @@ dialog.det[open]{animation:pop .35s var(--ease)}
       <a href="/#fitness">FITNESS</a><a href="/#lekce">LEKCE</a><a href="/#treneri">TRENÉŘI</a><a href="/#cenik">CENÍK</a><a href="/shop/" aria-current="page">SHOP</a><a href="/#tisnov">TIŠNOV</a><a href="/#kurim">KUŘIM</a>
     </nav>
     <a class="btn" href="/#booking">Rezervovat<span class="lg">&nbsp;lekci</span> <span aria-hidden="true">→</span></a>
+    <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="mnav" aria-label="Otevřít menu"><span></span><span></span><span></span></button>
   </div>
+  <nav class="mnav" id="mnav" aria-label="Menu" hidden>
+    <div class="wrap">
+      <ul>
+        <li><a href="/#booking">Rozvrh a rezervace</a></li>
+        <li><a href="/#cenik">Ceník</a></li>
+        <li><a href="/#pobocky">Otevírací doba a pobočky</a></li>
+        <li><a href="/#lekce">Lekce</a></li>
+        <li><a href="/#treneri">Trenéři</a></li>
+        <li><a href="#nabidka">Shop</a></li>
+        <li><a href="/#akce">Akce</a></li>
+        <li><a href="/#kontakt">Kontakt</a></li>
+      </ul>
+      <div class="mnav-info">
+        <p><b>Otevřeno</b>Po–Pá 6:00–21:00 · So–Ne a svátky 7:00–21:00</p>
+        <p><b>Tišnov</b><a href="tel:+420733667360">733 667 360</a></p>
+        <p><b>Kuřim</b><a href="tel:+420793996588">793 996 588</a></p>
+      </div>
+    </div>
+  </nav>
 </header>
 
 <main>
@@ -402,6 +440,11 @@ det.addEventListener('close',()=>{$('#galMain').replaceChildren()});
 $('#detX').addEventListener('click',closeDet);
 det.addEventListener('click',e=>{if(e.target===det)closeDet()});
 })();
+
+(()=>{const b=document.getElementById('burger'),m=document.getElementById('mnav');if(!b)return;
+const set=o=>{b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Zavřít menu':'Otevřít menu');m.hidden=!o;document.body.style.overflow=o?'hidden':''};
+b.addEventListener('click',()=>set(m.hidden));m.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden)set(false)})})();
 </script>
 </body>
 </html>
