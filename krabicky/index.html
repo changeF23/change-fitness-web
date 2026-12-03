@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Krabičky YES MĚ | Change Fitness Tišnov a Kuřim</title>
+<meta name="description" content="Krabičky YES MĚ: hotová jídla a proteinové dezerty v lednici Change Fitness v Tišnově i v Kuřimi. Až 52 g bílkovin v porci. Objednávky na celý týden do středy do 12:00.">
+<link rel="canonical" href="https://changefitness.cz/krabicky/">
+<meta property="og:title" content="Krabičky YES MĚ u nás ve fitku | Change Fitness">
+<meta property="og:description" content="8 jídel a dezertů · až 52 g bílkovin · Tišnov i Kuřim · objednávky do středy do 12:00">
+<meta property="og:image" content="https://changefitness.cz/krabicky/img/chicken-bulgur-ranch-bowl.webp">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&family=Saira:wght@100;300;400;500;600;700&display=swap">
+<style>
+:root{--ink:#000;--anth:#231F20;--grey:#706E6E;--mute:#A9A6A4;--off:#EDEAE6;--white:#fff;--line:rgba(237,234,230,.14);--line-2:rgba(237,234,230,.28);--acc:#FF7A1A;
+--head:'Russo One','Saira',sans-serif;--ui:'Saira','Segoe UI',Roboto,Helvetica,Arial,sans-serif;--gut:clamp(16px,4vw,48px);--max:1200px;--ease:cubic-bezier(.2,.7,.1,1);color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--ink);color:var(--off);font-family:var(--ui);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--white);outline-offset:3px}
+.wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--gut)}
+.eyebrow{font-weight:600;font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);display:flex;gap:.8em;align-items:center;margin:0}
+.eyebrow::before{content:"";width:10px;height:10px;border:1.5px solid currentColor;transform:rotate(45deg);flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.7em;font:inherit;font-weight:700;font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;padding:1.05em 1.6em;border:1.5px solid var(--white);background:var(--white);color:var(--ink);text-decoration:none;transition:background .25s var(--ease),color .25s var(--ease),gap .25s var(--ease);white-space:nowrap;cursor:pointer}
+.btn:hover{background:transparent;color:var(--white);gap:1.1em}
+.btn.ghost{background:transparent;color:var(--white);border-color:var(--line-2)}
+.btn.ghost:hover{border-color:var(--white)}
+.btn.acc{background:var(--acc);border-color:var(--acc);color:#000}
+.btn.acc:hover{background:transparent;color:var(--acc)}
+.btn:disabled{opacity:.5;cursor:wait}
+h2{font-family:var(--head);font-weight:400;text-transform:uppercase;line-height:.95;font-size:clamp(2rem,5vw,3.6rem);margin:0}
+.sec{padding-block:clamp(64px,9vw,112px)}
+.sec-head{display:grid;gap:16px;margin-bottom:clamp(28px,4vw,48px)}
+.lead{font-size:clamp(1rem,1.4vw,1.15rem);color:var(--mute);max-width:60ch;margin:0}
+
+.hdr{position:sticky;top:0;z-index:40;background:rgba(0,0,0,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.hdr .wrap{display:flex;align-items:center;gap:24px;height:68px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none}
+.brand img{width:32px;height:32px}
+.brand span{font-family:var(--head);font-size:1rem;letter-spacing:.06em;line-height:1}
+.nav{display:flex;gap:clamp(14px,1.8vw,28px);margin-left:auto}
+.nav a{font-size:.78rem;font-weight:600;letter-spacing:.16em;text-decoration:none;color:var(--mute);transition:color .2s}
+.nav a:hover,.nav a[aria-current]{color:var(--white)}
+@media (max-width:1280px){.hdr .wrap{gap:16px}.nav{gap:14px}.nav a{letter-spacing:.1em}}
+@media (max-width:1080px){.nav{display:none}}
+@media (max-width:900px){.hdr .btn{margin-left:auto;padding:.85em 1.1em;font-size:.72rem}}
+@media (max-width:520px){.hdr .wrap{gap:12px}.brand span{font-size:.86rem}.hdr .btn .lg{display:none}}
+.burger{display:none;width:44px;height:44px;flex:none;border:1px solid var(--line-2);position:relative}
+.burger span{position:absolute;left:11px;right:11px;height:2px;background:var(--white);transition:transform .3s var(--ease),opacity .2s}
+.burger span:nth-child(1){top:14px}.burger span:nth-child(2){top:21px}.burger span:nth-child(3){top:28px}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mnav{position:absolute;left:0;right:0;top:100%;height:calc(100svh - 68px);background:#000;overflow-y:auto;z-index:45;border-top:1px solid var(--line)}
+.mnav .wrap{display:grid;gap:24px;padding-block:20px 60px}
+.mnav ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.mnav li a{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none;font-family:var(--head);font-size:1.4rem;text-transform:uppercase;line-height:1.1}
+.mnav li a::after{content:"→";font-family:var(--ui);font-size:1.1rem;color:var(--mute)}
+.mnav-info{display:grid;gap:6px;color:var(--mute);font-size:.95rem}
+.mnav-info p{margin:0;display:flex;gap:10px;flex-wrap:wrap}
+.mnav-info b{color:var(--off);min-width:84px}
+.mnav-info a{color:var(--off)}
+@media (max-width:1080px){.burger{display:block}}
+@media (max-width:560px){.hdr .btn{display:none}.burger{margin-left:auto}}
+@media (min-width:901px){.hdr .btn{margin-left:0}}
+
+.hero{border-bottom:1px solid var(--line);overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(48px,8vw,96px)}
+@media (max-width:900px){.hero-grid{grid-template-columns:minmax(0,1fr)}}
+.hero-txt{display:grid;gap:24px}
+.tag{display:inline-flex;align-items:center;gap:.6em;justify-self:start;background:var(--acc);color:#000;font-weight:700;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;padding:.55em .9em}
+.hero h1{font-family:var(--head);font-weight:400;text-transform:uppercase;line-height:.95;font-size:clamp(2.6rem,7vw,5.8rem);margin:0}
+.hero h1 span{display:block}
+.hero h1 .o{-webkit-text-stroke:1.5px var(--off);color:transparent}
+.hero p.sub{font-size:clamp(1.05rem,1.6vw,1.3rem);max-width:46ch;margin:0;font-weight:300}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.facts div{background:#000;padding:16px 18px;display:grid;gap:2px;min-width:0}
+.facts small{font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);font-weight:700}
+.facts b{font-family:var(--head);font-weight:400;font-size:clamp(1.05rem,1.7vw,1.35rem);line-height:1.1}
+@media (max-width:700px){.facts{grid-template-columns:1fr 1fr}}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.hero-pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;min-width:0}
+.hero-pics div{background:var(--off);aspect-ratio:1/1;padding:8%;min-width:0}
+.hero-pics img{width:100%;height:100%;object-fit:contain;display:block}
+
+.menu-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media (max-width:1050px){.menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.menu-grid{grid-template-columns:minmax(0,1fr)}}
+.dish{border:1px solid var(--line);display:grid;grid-template-rows:auto 1fr;min-width:0}
+.dish-img{background:var(--off);aspect-ratio:4/3;padding:7%}
+.dish-img img{width:100%;height:100%;object-fit:contain;display:block}
+.dish-body{padding:20px;display:grid;gap:8px;align-content:start}
+.dish h3{font-family:var(--head);font-weight:400;text-transform:uppercase;font-size:1.35rem;line-height:1;margin:0}
+.dish-sub{margin:0;color:var(--mute);font-size:.95rem;line-height:1.35}
+.macros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:10px 0 0;border-top:1px solid var(--line-2);padding-top:12px;gap:8px}
+.macros div{display:grid;gap:2px}
+.macros dt{font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--mute)}
+.macros dd{margin:0;font-family:var(--head);font-size:1.2rem;line-height:1}
+.macros small{font-family:var(--ui);font-size:.75rem;color:var(--mute)}
+.macros div:first-child dd{color:var(--acc)}
+.note{margin-top:20px;color:var(--mute);font-size:.9rem}
+
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;counter-reset:s}
+@media (max-width:800px){.steps{grid-template-columns:1fr}}
+.steps div{border:1px solid var(--line);padding:24px 20px;display:grid;gap:10px;align-content:start}
+.steps b{font-family:var(--head);font-weight:400;font-size:2.4rem;line-height:1;color:var(--acc)}
+.steps h3{margin:0;font-size:1.15rem;font-weight:600}
+.steps p{margin:0;color:var(--mute);font-size:.95rem}
+
+.order{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media (max-width:900px){.order{grid-template-columns:minmax(0,1fr)}}
+.order-info{display:grid;gap:18px}
+.warn{border-left:3px solid var(--acc);padding:12px 16px;background:rgba(255,122,26,.08);font-weight:600;margin:0}
+.order-info a{color:var(--white)}
+.of{display:grid;gap:16px;border:1px solid var(--line-2);padding:clamp(20px,3vw,36px)}
+.of label,.of legend{display:grid;gap:8px;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--mute)}
+.of label small{letter-spacing:.05em;text-transform:none;font-weight:400}
+.of input,.of select,.of textarea{font:inherit;font-size:1rem;letter-spacing:0;text-transform:none;font-weight:400;color:var(--off);background:#0d0c0c;border:1px solid var(--line-2);padding:.85em .9em;border-radius:0;width:100%}
+.of input:focus,.of select:focus,.of textarea:focus{outline:none;border-color:var(--white)}
+.of-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:560px){.of-row{grid-template-columns:1fr}}
+.of fieldset{border:0;padding:0;margin:0;display:grid;gap:0}
+.of legend{margin-bottom:8px}
+.qty{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.qty span{display:grid;gap:2px;min-width:0}
+.qty b{font-weight:600;font-size:1rem}
+.qty small{color:var(--mute);font-size:.85rem;line-height:1.3}
+.of .qty input{width:84px;flex:none;text-align:center;font-family:var(--head);font-size:1.1rem;padding:.6em .4em}
+.gdpr{font-size:.82rem;color:var(--mute);margin:0}
+.gdpr a{color:var(--off)}
+.of .btn{justify-self:start}
+.msg{margin:0;font-weight:600}
+.msg.err{color:var(--acc)}
+
+footer{border-top:1px solid var(--line);padding-block:28px;color:var(--grey);font-size:.84rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+footer a{text-decoration:none}footer a:hover{color:var(--white)}
+.sticky-cta{display:none}
+@media (max-width:700px){.sticky-cta{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:50;box-shadow:0 10px 30px rgba(0,0,0,.6)}.sticky-cta .btn{flex:1}body{padding-bottom:76px}}
+body:has(.mnav:not([hidden])) .sticky-cta{display:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="hdr">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Change Fitness — domů"><img src="/favicon.png" alt="" width="32" height="32"><span>CHANGE FITNESS</span></a>
+    <nav class="nav" aria-label="Hlavní navigace">
+      <a href="/#fitness">FITNESS</a><a href="/#lekce">LEKCE</a><a href="/#treneri">TRENÉŘI</a><a href="/#cenik">CENÍK</a><a href="/shop/">SHOP</a><a href="/krabicky/" aria-current="page">KRABIČKY</a><a href="/#tisnov">TIŠNOV</a><a href="/#kurim">KUŘIM</a>
+    </nav>
+    <a class="btn" href="#objednavka">Objednat<span class="lg">&nbsp;krabičky</span> <span aria-hidden="true">→</span></a>
+    <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="mnav" aria-label="Otevřít menu"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="mnav" id="mnav" aria-label="Menu" hidden>
+    <div class="wrap">
+      <ul>
+        <li><a href="/#booking">Rozvrh a rezervace</a></li>
+        <li><a href="/#cenik">Ceník</a></li>
+        <li><a href="/#pobocky">Otevírací doba a pobočky</a></li>
+        <li><a href="/#lekce">Lekce</a></li>
+        <li><a href="/#treneri">Trenéři</a></li>
+        <li><a href="/shop/">Shop</a></li>
+        <li><a href="#menu">Krabičky – menu</a></li>
+        <li><a href="#objednavka">Objednat krabičky</a></li>
+        <li><a href="/#akce">Akce</a></li>
+        <li><a href="/#kontakt">Kontakt</a></li>
+      </ul>
+      <div class="mnav-info">
+        <p><b>Otevřeno</b>Po–Pá 6:00–21:00 · So–Ne a svátky 7:00–21:00</p>
+        <p><b>Tišnov</b><a href="tel:+420733667360">733 667 360</a></p>
+        <p><b>Kuřim</b><a href="tel:+420793996588">793 996 588</a></p>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap hero-grid">
+    <div class="hero-txt">
+      <span class="tag">Nově · Krabičky YES MĚ</span>
+      <h1 id="h1"><span>Domakáno?</span><span class="o">Teď doplň</span><span>bílkoviny.</span></h1>
+      <p class="sub">Nově u nás najdeš krabičky YES MĚ. Hotová jídla a proteinové dezerty máš připravené v lednici u nás v Tišnově i v Kuřimi. Vyber si, zaplať a dobrou chuť.</p>
+      <div class="facts" role="list">
+        <div role="listitem"><small>Kde</small><b>Tišnov i Kuřim</b></div>
+        <div role="listitem"><small>V menu</small><b>8 jídel</b></div>
+        <div role="listitem"><small>Bílkoviny</small><b>až 52 g</b></div>
+        <div role="listitem"><small>Objednávky</small><b>do st 12:00</b></div>
+      </div>
+      <div class="row">
+        <a class="btn acc" href="#objednavka">Objednat na celý týden <span aria-hidden="true">→</span></a>
+        <a class="btn ghost" href="#menu">Celé menu</a>
+      </div>
+    </div>
+    <div class="hero-pics" aria-hidden="true">
+      <div><img src="img/butter-chicken.webp" alt=""></div>
+      <div><img src="img/pancakes-vanilla-strawberry.webp" alt=""></div>
+      <div><img src="img/chicken-bulgur-ranch-bowl.webp" alt=""></div>
+      <div><img src="img/red-velvet-cake.webp" alt=""></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="menu" aria-labelledby="menu-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Aktuální nabídka</p>
+      <h2 id="menu-h">Celé menu<br>na jednom místě</h2>
+      <p class="lead">8 jídel a dezertů YES MĚ, které ti doplní bílkoviny po tréninku. Jídelníček se bude průběžně obměňovat.</p>
+    </div>
+    <div class="menu-grid">
+      <article class="dish">
+        <div class="dish-img"><img src="img/butter-chicken.webp" alt="Butter chicken – krémové kuře s rýží" loading="lazy" width="720" height="560"></div>
+        <div class="dish-body">
+          <p class="eyebrow">Hlavní jídlo</p>
+          <h3>Butter chicken</h3>
+          <p class="dish-sub">Krémové kuře s rýží</p>
+          <dl class="macros"><div><dt>Bílkoviny</dt><dd>43<small> g</small></dd></div><div><dt>Energie</dt><dd>567<small> kcal</small></dd></div><div><dt>Hmotnost</dt><dd>450<small> g</small></dd></div></dl>
+        </div>
+      </article>
+      <article class="dish">
+        <div class="dish-img"><img src="img/bbq-beef-quesadilla.webp" alt="BBQ beef quesadilla – trhané hovězí v tortille, dva dipy" loading="lazy" width="720" height="560"></div>
+        <div class="dish-body">
+          <p class="eyebrow">Hlavní jídlo</p>
+          <h3>BBQ beef quesadilla</h3>
+          <p class="dish-sub">Trhané hovězí v tortille, dva dipy</p>
+          <dl class="macros"><div><dt>Bílkoviny</dt><dd>47<small> g</small></dd></div><div><dt>Energie</dt><dd>640<small> kcal</small></dd></div><div><dt>Hmotnost</dt><dd>297<small> g</small></dd></div></dl>
+        </div>
+      </article>
+      <article class="dish">
+        <div class="dish-img"><img src="img/chicken-bulgur-ranch-bowl.webp" alt="Chicken bulgur ranch bowl – kuře, bulgur a ranch dip" loading="lazy" width="720" height="560"></div>
+        <div class="dish-body">
+          <p class="eyebrow">Hlavní jídlo</p>
+          <h3>Chicken bulgur ranch bowl</h3>
+          <p class="dish-sub">Kuře, bulgur a ranch dip</p>
+          <dl class="macros"><div><dt>Bílkoviny</dt><dd>52,4<small> g</small></dd></div><div><dt>Energie</dt><dd>799<small> kcal</small></dd></div><div><dt>Hmotnost</dt><dd>407<small> g</small></dd></div></dl>
+        </div>
+      </article>
+      <article class="dish">
+        <div class="dish-img"><img src="img/pulled-beef.webp" alt="Trhané hovězí – s rýží a pečenou zeleninou" loading="lazy" width="720" height="560"></div>
+        <div class="dish-body">
+          <p class="eyebrow">Hlavní jídlo</p>
+          <h3>Trhané hovězí</h3>
+          <p class="dish-sub">S rýží a pečenou zeleninou</p>
+          <dl class="macros"><div><dt>Bílkoviny</dt><dd>32,7<small> g</small></dd></div><div><dt>Energie</dt><dd>555<small> kcal</small></dd></div><div><dt>Hmotnost</dt><dd>353<small> g</small></dd></div></dl>
+        </div>
+      </article>
+      <article class="dish">
+        <div class="dish-img"><img src="img/pancakes-vanilla-strawberry.webp" alt="Proteinové lívance – s vanilkovým krémem a jahodovým džemem" loading="lazy" width="720" height="560"></div>
+        <div class="dish-body">
+          <p class="eyebrow">Sladké</p>
+          <h3>Proteinové lívance</h3>
+          <p class="dish-sub">S vanilkovým krémem a jahodovým džemem</p>
+          <dl class="macros"><div><dt>Bílkoviny</dt><dd>26,1<small> g</small></dd></div><div><dt>Energie</dt><dd>406<small> kcal</small></dd></div><div><dt>Hmotnost</dt><dd>290<small> g</small></dd></div></dl>
+        </div>
+      </article>
+      <article class="dish">
+        <div class="dish-img"><img src="img/pancakes-cherry-chocolate.webp" alt="Proteinové lívance – s višněmi a čokoládovým krémem" loading="lazy" width="720" height="560"></div>
+        <div class="dish-body">
+          <p class="eyebrow">Sladké</p>
+          <h3>Proteinové lívance</h3>
+          <p class="dish-sub">S višněmi a čokoládovým krémem</p>
+          <dl class="macros"><div><dt>Bílkoviny</dt><dd>29,8<small> g</small></dd></div><div><dt>Energie</dt><dd>446<small> kcal</small></dd></div><div><dt>Hmotnost</dt><dd>310<small> g</small></dd></div></dl>
+        </div>
+      </article>
+      <article class="dish">
+        <div class="dish-img"><img src="img/mango-maracuja-cake.webp" alt="Mango maracuja – proteinový dort" loading="lazy" width="720" height="560"></div>
+        <div class="dish-body">
+          <p class="eyebrow">Sladké</p>
+          <h3>Mango maracuja</h3>
+          <p class="dish-sub">Proteinový dort</p>
+          <dl class="macros"><div><dt>Bílkoviny</dt><dd>29,7<small> g</small></dd></div><div><dt>Energie</dt><dd>386<small> kcal</small></dd></div><div><dt>Hmotnost</dt><dd>270<small> g</small></dd></div></dl>
+        </div>
+      </article>
+      <article class="dish">
+        <div class="dish-img"><img src="img/red-velvet-cake.webp" alt="Red velvet – proteinový dort" loading="lazy" width="720" height="560"></div>
+        <div class="dish-body">
+          <p class="eyebrow">Sladké</p>
+          <h3>Red velvet</h3>
+          <p class="dish-sub">Proteinový dort</p>
+          <dl class="macros"><div><dt>Bílkoviny</dt><dd>28,9<small> g</small></dd></div><div><dt>Energie</dt><dd>340<small> kcal</small></dd></div><div><dt>Hmotnost</dt><dd>270<small> g</small></dd></div></dl>
+        </div>
+      </article>
+    </div>
+    <p class="note">Nabídka v lednici se může lišit podle dostupnosti. Výživové hodnoty jsou na porci.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="how-h" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Jídlo na celý týden</p>
+      <h2 id="how-h">Jak objednat</h2>
+    </div>
+    <div class="steps">
+      <div><b>01</b><h3>Pošli objednávku do středy do 12:00</h3><p>Vyplň formulář níže, nebo napiš na info@changefitness.cz.</p></div>
+      <div><b>02</b><h3>V neděli jídlo dorazí na celý týden</h3><p>Objednávky posíláme YES MĚ ve středu večer.</p></div>
+      <div><b>03</b><h3>Vyzvedni si ho u nás ve fitku</h3><p>V Tišnově nebo v Kuřimi, podle toho, kam chodíš.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="objednavka" aria-labelledby="ord-h" style="padding-top:0">
+  <div class="wrap order">
+    <div class="order-info">
+      <p class="eyebrow">Objednávka</p>
+      <h2 id="ord-h">Objednej si<br>jídlo na týden</h2>
+      <p class="warn">Objednávky přijímáme každý týden do středy do 12:00.</p>
+      <p class="lead">Vyber, kolik kusů od čeho chceš, a zvol pobočku, kde si jídlo vyzvedneš. Raději e-mailem? Napiš na <a href="mailto:info@changefitness.cz?subject=Objedn%C3%A1vka%20YES%20M%C4%9A">info@changefitness.cz</a>.</p>
+    </div>
+    <form class="of" id="orderForm" novalidate>
+      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+      <label>Jméno a příjmení<input name="Jméno" required autocomplete="name"></label>
+      <div class="of-row">
+        <label>Telefon<input name="Telefon" type="tel" required autocomplete="tel" inputmode="tel"></label>
+        <label>E-mail<input name="E-mail" type="email" required autocomplete="email"></label>
+      </div>
+      <label>Vyzvednu si na pobočce<select name="Pobočka" required><option value="">Vyber pobočku</option><option>Tišnov</option><option>Kuřim</option></select></label>
+      <fieldset>
+        <legend>Počet kusů</legend>
+          <div class="qty"><span><b>Butter chicken</b><small>Krémové kuře s rýží</small></span><input type="number" name="Butter chicken – Krémové kuře s rýží" min="0" max="30" step="1" value="0" inputmode="numeric" aria-label="Počet: Butter chicken – Krémové kuře s rýží"></div>
+          <div class="qty"><span><b>BBQ beef quesadilla</b><small>Trhané hovězí v tortille, dva dipy</small></span><input type="number" name="BBQ beef quesadilla – Trhané hovězí v tortille, dva dipy" min="0" max="30" step="1" value="0" inputmode="numeric" aria-label="Počet: BBQ beef quesadilla – Trhané hovězí v tortille, dva dipy"></div>
+          <div class="qty"><span><b>Chicken bulgur ranch bowl</b><small>Kuře, bulgur a ranch dip</small></span><input type="number" name="Chicken bulgur ranch bowl – Kuře, bulgur a ranch dip" min="0" max="30" step="1" value="0" inputmode="numeric" aria-label="Počet: Chicken bulgur ranch bowl – Kuře, bulgur a ranch dip"></div>
+          <div class="qty"><span><b>Trhané hovězí</b><small>S rýží a pečenou zeleninou</small></span><input type="number" name="Trhané hovězí – S rýží a pečenou zeleninou" min="0" max="30" step="1" value="0" inputmode="numeric" aria-label="Počet: Trhané hovězí – S rýží a pečenou zeleninou"></div>
+          <div class="qty"><span><b>Proteinové lívance</b><small>S vanilkovým krémem a jahodovým džemem</small></span><input type="number" name="Proteinové lívance – S vanilkovým krémem a jahodovým džemem" min="0" max="30" step="1" value="0" inputmode="numeric" aria-label="Počet: Proteinové lívance – S vanilkovým krémem a jahodovým džemem"></div>
+          <div class="qty"><span><b>Proteinové lívance</b><small>S višněmi a čokoládovým krémem</small></span><input type="number" name="Proteinové lívance – S višněmi a čokoládovým krémem" min="0" max="30" step="1" value="0" inputmode="numeric" aria-label="Počet: Proteinové lívance – S višněmi a čokoládovým krémem"></div>
+          <div class="qty"><span><b>Mango maracuja</b><small>Proteinový dort</small></span><input type="number" name="Mango maracuja – Proteinový dort" min="0" max="30" step="1" value="0" inputmode="numeric" aria-label="Počet: Mango maracuja – Proteinový dort"></div>
+          <div class="qty"><span><b>Red velvet</b><small>Proteinový dort</small></span><input type="number" name="Red velvet – Proteinový dort" min="0" max="30" step="1" value="0" inputmode="numeric" aria-label="Počet: Red velvet – Proteinový dort"></div>
+      </fieldset>
+      <label>Poznámka <small>(nepovinné)</small><textarea name="Poznámka" rows="3"></textarea></label>
+      <p class="gdpr">Odesláním souhlasíš se zpracováním údajů pro vyřízení objednávky. <a href="/ochrana-osobnich-udaju.html">Ochrana osobních údajů</a></p>
+      <button class="btn acc" type="submit">Odeslat objednávku <span aria-hidden="true">→</span></button>
+      <p class="msg" id="orderMsg" role="status" hidden></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Change Fitness · Tišnov a Kuřim</span>
+    <span><a href="/">Hlavní stránka</a> · <a href="/ochrana-osobnich-udaju.html">Ochrana osobních údajů</a></span>
+  </div>
+</footer>
+
+<div class="sticky-cta"><a class="btn acc" href="#objednavka">Objednat na týden · do st 12:00</a></div>
+
+<script>
+const f=document.getElementById('orderForm'),m=document.getElementById('orderMsg');
+function say(t,err){m.hidden=false;m.textContent=t;m.classList.toggle('err',!!err)}
+f.addEventListener('submit',e=>{
+  e.preventDefault();
+  const items=[...f.querySelectorAll('.qty input')].filter(i=>+i.value>0);
+  if(!f.checkValidity()){f.reportValidity();return}
+  if(!items.length){say('Vyber prosím alespoň jedno jídlo.',true);return}
+  const b=f.querySelector('button');b.disabled=true;
+  const d=new FormData();
+  ['_honey','Jméno','Telefon','E-mail','Pobočka'].forEach(k=>d.append(k,f.elements[k].value));
+  d.append('Objednávka',items.map(i=>i.value+'× '+i.name).join('\n'));
+  d.append('Kusů celkem',items.reduce((s,i)=>s+(+i.value),0));
+  if(f.elements['Poznámka'].value.trim())d.append('Poznámka',f.elements['Poznámka'].value);
+  d.append('_subject','Objednávka YES MĚ – '+f.elements['Pobočka'].value+' – '+f.elements['Jméno'].value);
+  d.append('_replyto',f.elements['E-mail'].value);
+  d.append('_template','table');d.append('_captcha','false');
+  fetch('https://formsubmit.co/ajax/info@changefitness.cz',{method:'POST',headers:{'Accept':'application/json'},body:d})
+   .then(r=>{if(!r.ok)throw 0;f.reset();say('Díky! Objednávku jsme dostali. Jídlo bude připravené k vyzvednutí po nedělním závozu.')})
+   .catch(()=>say('Odeslání se nepovedlo. Pošli nám prosím objednávku na info@changefitness.cz.',true))
+   .finally(()=>b.disabled=false);
+});
+(()=>{const b=document.getElementById('burger'),m=document.getElementById('mnav');if(!b)return;
+const set=o=>{b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Zavřít menu':'Otevřít menu');m.hidden=!o;document.body.style.overflow=o?'hidden':''};
+b.addEventListener('click',()=>set(m.hidden));m.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden)set(false)})})();
+</script>
+</body>
+</html>
