@@ -46,7 +46,9 @@ img,video{display:block;max-width:100%}
 .nav{display:flex;gap:clamp(14px,1.8vw,28px);margin-left:auto}
 .nav a{font-size:.78rem;font-weight:600;letter-spacing:.16em;text-decoration:none;color:var(--mute);transition:color .2s}
 .nav a:hover,.nav a[aria-current]{color:var(--white)}
-@media (max-width:900px){.nav{display:none}.hdr .btn{margin-left:auto;padding:.85em 1.1em;font-size:.72rem}}
+@media (max-width:1280px){.hdr .wrap{gap:16px}.nav{gap:14px}.nav a{letter-spacing:.1em}}
+@media (max-width:1080px){.nav{display:none}}
+@media (max-width:900px){.hdr .btn{margin-left:auto;padding:.85em 1.1em;font-size:.72rem}}
 @media (max-width:520px){.hdr .wrap{gap:12px}.brand span{font-size:.86rem}.hdr .btn .lg{display:none}}
 
 /* Hero */
@@ -214,7 +216,7 @@ dialog.det[open]{animation:pop .35s var(--ease)}
 .mnav-info p{margin:0;display:flex;gap:10px;flex-wrap:wrap}
 .mnav-info b{color:var(--off);min-width:84px}
 .mnav-info a{color:var(--off)}
-@media (max-width:900px){.burger{display:block}}
+@media (max-width:1080px){.burger{display:block}}
 @media (max-width:560px){.hdr .btn{display:none}.burger{margin-left:auto}}
 </style>
 </head>
@@ -224,7 +226,7 @@ dialog.det[open]{animation:pop .35s var(--ease)}
   <div class="wrap">
     <a class="brand" href="/" aria-label="Change Fitness — domů"><img src="/favicon.png" alt="" width="32" height="32"><span>CHANGE FITNESS</span></a>
     <nav class="nav" aria-label="Hlavní navigace">
-      <a href="/#fitness">FITNESS</a><a href="/#lekce">LEKCE</a><a href="/#treneri">TRENÉŘI</a><a href="/#cenik">CENÍK</a><a href="/shop/" aria-current="page">SHOP</a><a href="/#tisnov">TIŠNOV</a><a href="/#kurim">KUŘIM</a>
+      <a href="/#fitness">FITNESS</a><a href="/#lekce">LEKCE</a><a href="/#treneri">TRENÉŘI</a><a href="/#cenik">CENÍK</a><a href="/shop/" aria-current="page">SHOP</a><a href="/krabicky/">KRABIČKY</a><a href="/#tisnov">TIŠNOV</a><a href="/#kurim">KUŘIM</a>
     </nav>
     <a class="btn" href="/#booking">Rezervovat<span class="lg">&nbsp;lekci</span> <span aria-hidden="true">→</span></a>
     <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="mnav" aria-label="Otevřít menu"><span></span><span></span><span></span></button>
@@ -238,6 +240,7 @@ dialog.det[open]{animation:pop .35s var(--ease)}
         <li><a href="/#lekce">Lekce</a></li>
         <li><a href="/#treneri">Trenéři</a></li>
         <li><a href="#nabidka">Shop</a></li>
+        <li><a href="/krabicky/">Krabičky</a></li>
         <li><a href="/#akce">Akce</a></li>
         <li><a href="/#kontakt">Kontakt</a></li>
       </ul>
