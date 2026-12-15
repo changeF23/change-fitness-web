@@ -523,6 +523,8 @@ section{position:relative}
 @media (max-width:700px){.cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .cgrid .coach{position:relative;cursor:pointer}
 .coach-open{position:absolute;inset:0;z-index:3}
+.coach-tel{position:relative;z-index:4;font-weight:700;font-size:.8rem;letter-spacing:.08em;color:var(--white);text-decoration:none;border-bottom:1.5px solid var(--line-2);padding-bottom:.35em;white-space:nowrap}
+.coach-tel:hover{border-color:var(--white)}
 .coach-no{position:absolute;top:12px;left:12px;z-index:2;font-family:var(--display);font-weight:900;font-size:1.4rem;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.6)}
 .coach-tags{margin:0;font-size:.82rem;color:var(--mute);line-height:1.45}
 #cfilters{margin-bottom:20px}
@@ -1139,12 +1141,12 @@ function renderCoaches(){
   <div class="coach-por">${c.img?`<img class="photo" src="img/trener-${c.img}.jpg?v=2" alt="${esc(c.n)}" loading="lazy">`:''}<b>${c.i}</b><span class="coach-no">${String(i+1).padStart(2,'0')}</span></div>
   <div class="coach-body"><p class="spec">${c.n.endsWith('á')?'Osobní trenérka':'Osobní trenér'} · ${c.b.map(x=>x==='T'?'Tišnov':'Kuřim').join(' & ')}</p><h3>${esc(c.n)}</h3>
   ${coachSpec(c).length?`<p class="coach-tags">${coachSpec(c).slice(0,4).map(esc).join(' · ')}${coachSpec(c).length>4?` <span>+${coachSpec(c).length-4}</span>`:''}</p>`:''}${c.q?`<q>${esc(c.q)}</q>`:''}
-  <div class="coach-links"><span class="link-cta">Profil trenéra <span>→</span></span></div></div></article>`).join('');
+  <div class="coach-links"><span class="link-cta">Profil trenéra <span>→</span></span>${c.tel?`<a class="coach-tel" href="tel:+420${c.tel.replace(/\s/g,'')}" aria-label="Zavolat: ${esc(c.n)}, ${esc(c.tel)}">${esc(c.tel)}</a>`:''}</div></div></article>`).join('');
 }
 function openCoach(i){
   const c=COACHES[i];lastFocus=document.activeElement;drawer.style.setProperty('--c',c.c);drawer.style.setProperty('--on',onColor(c.c));
   const row=(k,v)=>v?`<div style="grid-column:1/-1"><dt>${k}</dt><dd>${esc(v).replace(/\n/g,'<br>')}</dd></div>`:'';
-  const kon=[c.tel?`<a href="tel:${c.tel.replace(/\s/g,'')}">${esc(c.tel)}</a>`:'',c.mail?`<a href="mailto:${c.mail}">${esc(c.mail)}</a>`:'',c.ig?`<a href="https://instagram.com/${c.ig.replace(/^@/,'')}" target="_blank" rel="noopener">Instagram @${esc(c.ig.replace(/^@/,''))}</a>`:'',c.web?`<a href="${c.web}" target="_blank" rel="noopener">Web ${esc(c.web.replace(/^https?:\/\//,'').replace(/\/$/,''))}</a>`:''].filter(Boolean).join('<br>');
+  const kon=[c.tel?`<a href="tel:+420${c.tel.replace(/\s/g,'')}">${esc(c.tel)}</a>`:'',c.mail?`<a href="mailto:${c.mail}">${esc(c.mail)}</a>`:'',c.ig?`<a href="https://instagram.com/${c.ig.replace(/^@/,'')}" target="_blank" rel="noopener">Instagram @${esc(c.ig.replace(/^@/,''))}</a>`:'',c.web?`<a href="${c.web}" target="_blank" rel="noopener">Web ${esc(c.web.replace(/^https?:\/\//,'').replace(/\/$/,''))}</a>`:''].filter(Boolean).join('<br>');
   drawer.innerHTML=`<div class="d-hero d-coach">${c.dimg?`<img class="photo" src="${c.dimg}" alt="">`:c.img?`<img class="photo" src="img/trener-${c.img}.jpg?v=2" alt="">`:''}<button type="button" class="d-close" data-close aria-label="Zavřít">✕</button><h2 id="dTitle">${c.n.split(' ').map(w=>`<span>${esc(w)}</span>`).join('')}</h2><p>${c.n.endsWith('á')?'Osobní trenérka':'Osobní trenér'} · ${c.b.map(x=>x==='T'?'Tišnov':'Kuřim').join(' & ')}</p></div>
   <div class="d-body">${c.o?c.o.split('\n\n').map(x=>`<p>${esc(x)}</p>`).join(''):'<p>Profil právě doplňujeme. Napiš nám a domluvíme ti první trénink.</p>'}
    ${coachSpec(c).length?`<div class="d-tags">${coachSpec(c).map(s=>`<span>${esc(s)}</span>`).join('')}</div>`:''}
