@@ -122,7 +122,7 @@
       + '<div class="xm-card"><span class="xm-tag">Dárkové poukazy</span>'
       + '<p><b style="color:#fff">E-poukazy:</b> 20 vstupů + měření InBody, Student 5 vstupů, Student 20 vstupů, Hybrid Workout 20 vstupů. Online poukaz ti vytvoříme i na cokoliv jiného.</p>'
       + '<p><b style="color:#fff">Tištěné poukazy</b> si vyzvedneš na recepci v Tišnově i v Kuřimi.</p>'
-      + '<div class="xm-dl"><span class="r">Online do 22. 12.</span><span>Tištěné na recepci do 24. 12.</span></div></div>'
+      + '<div class="xm-dl"><span class="r">Online do 24. 12.</span><span>Tištěné na recepci do 24. 12.</span></div></div>'
       + '<div class="xm-act"><a class="xm-btn p" href="' + mail + '">Objednat dárek</a>'
       + '<button type="button" class="xm-btn s" data-xm-close>Zavřít</button></div>'
       + '<p class="xm-note">Dárek pořídíš na recepci nebo e-mailem na <a href="' + mail + '">info@changefitness.cz</a>. Nevíš, co vybrat? Rádi ti poradíme.</p>'
