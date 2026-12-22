@@ -1,5 +1,6 @@
 /* Vánoce 2026: sněžení + vyskakovací banner s vánočními dárky.
    Sněžení běží do 6. 1. 2027, banner do konce 24. 12. 2026 (pak se sám přestane zobrazovat).
+   V banneru se samo spustí video s poukazy: bez zvuku (jinak ho prohlížeče nepustí), zvuk se zapíná tlačítkem.
    Banner se ukáže jednou za návštěvu (sessionStorage). Při prefers-reduced-motion nesněží. */
 (function () {
   var now = new Date();
@@ -8,18 +9,25 @@
   if (now >= SNOW_END) return;
 
   var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var BASE = document.currentScript ? document.currentScript.src.replace(/[^\/]*$/, '') : '/';
   var KEY = 'cf-vanoce-2026-popup';
 
   var css = ''
     + '#xmas-snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:55}'
     + '.xm-scrim{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.72);backdrop-filter:blur(3px);display:grid;place-items:center;padding:16px;animation:xmFade .35s ease}'
-    + '.xm{position:relative;width:min(560px,100%);max-height:calc(100dvh - 32px);overflow-y:auto;background:#0b0b0b;color:#fff;border:1px solid rgba(255,255,255,.14);font-family:Saira,"Segoe UI",Roboto,Arial,sans-serif;animation:xmUp .45s cubic-bezier(.2,.7,.1,1)}'
+    + '.xm{position:relative;width:min(980px,100%);max-height:calc(100dvh - 32px);overflow-y:auto;background:#0b0b0b;color:#fff;border:1px solid rgba(255,255,255,.14);font-family:Saira,"Segoe UI",Roboto,Arial,sans-serif;animation:xmUp .45s cubic-bezier(.2,.7,.1,1)}'
+    + '.xm-vid{position:relative;background:#000;line-height:0}'
+    + '.xm-vid video{display:block;width:100%;aspect-ratio:9/16;max-height:calc(100dvh - 130px);object-fit:contain;background:#000}'
+    + '.xm-snd{position:absolute;left:12px;top:12px;z-index:2;min-height:44px;padding:0 14px;display:inline-flex;align-items:center;gap:8px;background:rgba(0,0,0,.6);color:#fff;border:1.5px solid #fff;font:700 .8rem/1 Saira,"Segoe UI",Roboto,Arial,sans-serif;cursor:pointer}'
+    + '.xm-snd:hover,.xm-snd:focus-visible{background:#fff;color:#b3121b;outline:none}'
+    + '@media (max-width:819px){.xm{max-width:560px}}'
+    + '@media (min-width:820px){.xm{display:grid;grid-template-columns:min(400px,calc((100dvh - 34px)*9/16)) minmax(0,1fr)}.xm-vid{position:sticky;top:0;align-self:start}.xm-vid video{max-height:none}}'
     + '.xm-top{position:relative;padding:34px 26px 24px;background:linear-gradient(150deg,#b3121b 0%,#7a0c12 55%,#0e3b27 130%);overflow:hidden}'
     + '.xm-top:after{content:"";position:absolute;width:240px;aspect-ratio:1;right:-80px;top:-110px;border:2px solid rgba(255,255,255,.28);transform:rotate(45deg)}'
     + '.xm-eye{margin:0;font-weight:700;font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.85)}'
     + '.xm h2{margin:8px 0 0;font-family:"Big Shoulders Display","Saira Condensed",Impact,sans-serif;font-weight:900;font-size:clamp(2.6rem,9vw,3.8rem);line-height:.86;text-transform:uppercase}'
     + '.xm-lead{margin:12px 0 0;font-size:.98rem;color:rgba(255,255,255,.9)}'
-    + '.xm-x{position:absolute;top:12px;right:12px;z-index:2;width:44px;height:44px;display:grid;place-items:center;background:rgba(0,0,0,.25);color:#fff;border:1.5px solid #fff;font-size:1.3rem;line-height:1;cursor:pointer}'
+    + '.xm-x{position:absolute;top:12px;right:12px;z-index:2;width:44px;height:44px;display:grid;place-items:center;background:rgba(0,0,0,.6);color:#fff;border:1.5px solid #fff;font-size:1.3rem;line-height:1;cursor:pointer}'
     + '.xm-x:hover,.xm-x:focus-visible{background:#fff;color:#b3121b;outline:none}'
     + '.xm-body{padding:22px 26px 26px;display:grid;gap:14px}'
     + '.xm-card{border:1px solid rgba(255,255,255,.14);padding:14px 16px;display:grid;gap:6px}'
@@ -97,7 +105,10 @@
     wrap.className = 'xm-scrim';
     wrap.innerHTML = ''
       + '<div class="xm" role="dialog" aria-modal="true" aria-labelledby="xm-h">'
-      + '<div class="xm-top"><button type="button" class="xm-x" aria-label="Zavřít">✕</button>'
+      + '<button type="button" class="xm-x" aria-label="Zavřít">✕</button>'
+      + '<div class="xm-vid"><video src="' + BASE + 'media/vanoce/poukazy.mp4" poster="' + BASE + 'media/vanoce/poukazy.jpg" muted loop playsinline preload="auto" aria-label="Video: dárkové poukazy Change Fitness"></video>'
+      + '<button type="button" class="xm-snd">Zapnout zvuk</button></div>'
+      + '<div class="xm-main"><div class="xm-top">'
       + '<p class="xm-eye">Vánoční dárky 2026</p>'
       + '<h2 id="xm-h">Daruj čas<br>na změnu</h2>'
       + '<p class="xm-lead">Dárky, které nezůstanou ležet v šuplíku.</p></div>'
@@ -115,8 +126,18 @@
       + '<div class="xm-act"><a class="xm-btn p" href="' + mail + '">Objednat dárek</a>'
       + '<button type="button" class="xm-btn s" data-xm-close>Zavřít</button></div>'
       + '<p class="xm-note">Dárek pořídíš na recepci nebo e-mailem na <a href="' + mail + '">info@changefitness.cz</a>. Nevíš, co vybrat? Rádi ti poradíme.</p>'
-      + '</div></div>';
+      + '</div></div></div>';
     document.body.appendChild(wrap);
+    var vid = wrap.querySelector('video');
+    var snd = wrap.querySelector('.xm-snd');
+    vid.muted = true;                          // atribut muted z innerHTML nestačí ve všech prohlížečích
+    function play() { var p = vid.play(); if (p && p.catch) p.catch(function () { vid.controls = true; }); }
+    if (RM) vid.controls = true; else play();
+    snd.addEventListener('click', function () {
+      vid.muted = !vid.muted;
+      if (!vid.muted) { vid.currentTime = 0; play(); }
+    });
+    vid.addEventListener('volumechange', function () { snd.textContent = vid.muted ? 'Zapnout zvuk' : 'Vypnout zvuk'; });
     var prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     var closeBtn = wrap.querySelector('.xm-x');
